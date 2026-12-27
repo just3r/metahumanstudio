@@ -1,0 +1,117 @@
+diff --git a/vtdm/encoders.py b/vtdm/encoders.py
+index c3fcadb..fc83553 100644
+--- a/vtdm/encoders.py
++++ b/vtdm/encoders.py
+@@ -9,11 +9,11 @@ from sgm.util import autocast
+ class AesEmbedder(AbstractEmbModel):
+     def __init__(self, freeze=True):
+         super().__init__()
+-        aesthetic_model, _ = clip.load("ckpts/ViT-L-14.pt")
++        aesthetic_model, _ = clip.load("ckpts/ViT-L-14.pt", device="cpu")
+         del aesthetic_model.transformer
+         self.aesthetic_model = aesthetic_model
+         self.aesthetic_mlp = MLP(768)
+-        self.aesthetic_mlp.load_state_dict(torch.load("ckpts/sac+logos+ava1-l14-linearMSE.pth"))
++        self.aesthetic_mlp.load_state_dict(torch.load("ckpts/sac+logos+ava1-l14-linearMSE.pth", map_location="cpu", weights_only=True))
+ 
+         if freeze:
+             self.freeze()
+diff --git a/vtdm/vtdm_gen_v01.py b/vtdm/vtdm_gen_v01.py
+index b01029b..7d8a219 100644
+--- a/vtdm/vtdm_gen_v01.py
++++ b/vtdm/vtdm_gen_v01.py
+@@ -16,21 +16,18 @@ class VideoLDM(DiffusionEngine):
+         self.trained_param_keys = trained_param_keys
+         super().__init__(*args, **kwargs)
+         self.num_samples = num_samples
+-        self.lpips = LPIPS().eval()
+-        self.id_model = Backbone(num_layers=50, drop_ratio=0.6, mode='ir_se')
+-        self.id_model.load_state_dict(torch.load("ckpts/trained_arcface.pth"))
+-        self.id_model.eval()
++        # Training losses omitted for offline inference. ArcFaceEmbedder remains active.
+ 
+     def init_from_ckpt(
+         self,
+         path: str,
+     ) -> None:
+         if path.endswith("ckpt"):
+-            sd = torch.load(path, map_location="cpu")
++            sd = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+             if "state_dict" in sd:
+                 sd = sd["state_dict"]
+         elif path.endswith("pt"):
+-            sd_raw = torch.load(path, map_location="cpu")
++            sd_raw = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+             sd = {}
+             for k in sd_raw['module']:
+                 sd[k[len('module.'):]] = sd_raw['module'][k]
+@@ -39,7 +36,9 @@ class VideoLDM(DiffusionEngine):
+         else:
+             raise NotImplementedError
+ 
+-        self.load_state_dict(sd, strict=False)
++        missing, _ = self.load_state_dict(sd, strict=False)
++        if any(k.startswith("model.diffusion_model.") for k in missing):
++            raise RuntimeError("Missing denoiser weights")
+     
+     @torch.no_grad()
+     def add_custom_cond(self, batch, infer=False):
+@@ -216,7 +215,7 @@ class ArcFaceEmbedder(AbstractEmbModel):
+     def __init__(self,n_cond_frames=1):
+         super().__init__()
+         self.id_model = Backbone(num_layers=50, drop_ratio=0.6, mode='ir_se')
+-        self.id_model.load_state_dict(torch.load("ckpts/trained_arcface.pth"))
++        self.id_model.load_state_dict(torch.load("ckpts/trained_arcface.pth", map_location="cpu", weights_only=True))
+         self.id_model.eval()
+         # 构建一个512到1024的mlp层
+         self.mlp = nn.Sequential(
+diff --git a/vtdm/vtdm_gen_v04.py b/vtdm/vtdm_gen_v04.py
+index 188988f..b342796 100644
+--- a/vtdm/vtdm_gen_v04.py
++++ b/vtdm/vtdm_gen_v04.py
+@@ -14,22 +14,18 @@ class VideoLDM(DiffusionEngine):
+         self.trained_param_keys = trained_param_keys
+         super().__init__(*args, **kwargs)
+         self.num_samples = num_samples
+-        self.lpips = LPIPS().eval()
+-        self.id_model = Backbone(num_layers=50, drop_ratio=0.6, mode='ir_se')
+-        self.id_model.load_state_dict(torch.load("ckpts/trained_arcface.pth"))
+-        self.id_model.eval()
+-
++        # Training losses omitted for offline inference. ArcFaceEmbedder remains active.
+ 
+     def init_from_ckpt(
+         self,
+         path: str,
+     ) -> None:
+         if path.endswith("ckpt"):
+-            sd = torch.load(path, map_location="cpu")
++            sd = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+             if "state_dict" in sd:
+                 sd = sd["state_dict"]
+         elif path.endswith("pt"):
+-            sd_raw = torch.load(path, map_location="cpu")
++            sd_raw = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+             sd = {}
+             for k in sd_raw['module']:
+                 sd[k[len('module.'):]] = sd_raw['module'][k]
+@@ -38,7 +34,9 @@ class VideoLDM(DiffusionEngine):
+         else:
+             raise NotImplementedError
+ 
+-        self.load_state_dict(sd, strict=False)
++        missing, _ = self.load_state_dict(sd, strict=False)
++        if any(k.startswith("model.diffusion_model.") for k in missing):
++            raise RuntimeError("Missing denoiser weights")
+     
+     @torch.no_grad()
+     def add_custom_cond(self, batch, infer=False):
+@@ -219,7 +217,7 @@ class ArcFaceEmbedder(AbstractEmbModel):
+     def __init__(self,n_cond_frames=1):
+         super().__init__()
+         self.id_model = Backbone(num_layers=50, drop_ratio=0.6, mode='ir_se')
+-        self.id_model.load_state_dict(torch.load("ckpts/trained_arcface.pth"))
++        self.id_model.load_state_dict(torch.load("ckpts/trained_arcface.pth", map_location="cpu", weights_only=True))
+         self.id_model.eval()
+         # 构建一个512到1024的mlp层
+         self.mlp = nn.Sequential(

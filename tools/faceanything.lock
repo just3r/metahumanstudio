@@ -1,0 +1,33 @@
+# Additional modules used by tools/heads/face_predict.py in .fa-eval/deps.
+# Keep the existing Studio torch stack. Install these with --no-deps.
+addict==2.4.0
+antlr4-python3-runtime==4.9.3
+anyio==4.16.0
+certifi==2026.11.20
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+e3nn==0.5.8
+evo==1.38.3
+fonttools==4.69.1
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+huggingface_hub==1.1.7
+idna==3.22
+ImageIO==2.37.2
+jaxtyping==0.3.11
+kiwisolver==1.5.1
+loguru==0.8.0
+matplotlib==3.10.7
+natsort==8.4.0
+omegaconf==2.3.0
+opencv-python-headless==4.11.0.86
+opt-einsum-fx==0.1.4
+opt_einsum==3.4.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+PyYAML==6.0.5
+safetensors==0.7.0
+six==1.17.0
+wadler_lindig==0.1.8

@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.wav binary
+# Keep upstream patches and third-party notices byte-for-byte.
+*.patch -text -whitespace
+tools/experts/fusion/vggt/LICENSE.txt -text -whitespace

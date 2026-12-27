@@ -1,0 +1,14 @@
+{
+  "repo": "nvidia/Audio2Emotion-v2.2",
+  "revision": "ce1358310179ed7f6b6ea63fe4fa9de5694c1b87",
+  "files": {
+    "LICENSE": "b39522f9c66ab93fa325eebfdc7d82158f366e3c",
+    "README.md": "87df35410917bfac3aea5077726746b6e373d774",
+    "config.json": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "model.json": "49a061cbf26bd2855e7ab022f838258a48cdc23d",
+    "model_config.json": "9d928e4a82a293a97bc477c967ce91e3154f0b7c",
+    "network.onnx": "92eab06c234b78ee3d5efe4762d0ac198cf39e085f942fe8e1065120e3d411b7",
+    "network_info.json": "a26881d9dc59436d011ad9a980e4122e2a0623a2",
+    "trt_info.json": "a2bcbecfc33673c97ced2788c8a849161e11851e"
+  }
+}

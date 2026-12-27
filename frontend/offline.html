@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob:">
+  <title>MetaHuman Studio · Paikallinen katselu</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#ebeff3;background:#111418;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;color-scheme:dark}
+    header,footer{display:flex;gap:8px;align-items:center;padding:14px 20px;flex-wrap:wrap}
+    header{border-bottom:1px solid #343841}
+    strong{font-size:18px;letter-spacing:-.4px;margin-right:8px}
+    small{color:#93e5d6;flex-grow:1}
+    button,select{background:#24272e;color:#f1f2f3;border:1px solid #3c4248;font:inherit;cursor:pointer;border-radius:8px;padding:8px 13px}
+    .active{color:#69e6cc;background:#1f3936;border-color:#509e90}
+    main{position:relative;min-height:0;flex:1;background:radial-gradient(ellipse,#3b404b,#14171c);display:grid;place-items:center}
+    #render,#render canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+    #axes{position:absolute;right:15px;bottom:15px;width:75px;pointer-events:none}
+    footer{border-top:1px solid #343841;justify-content:center}
+    span{margin-left:20px;font-size:12px;color:#b1bbc5}
+    @media(max-width:720px){body{font-size:12px}header,footer{padding:10px}strong{font-size:15px}button,select{padding:7px}span{margin:0;text-align:center}#axes{width:53px;right:4px;bottom:5px}}
+  </style>
+</head>
+<body>
+  <header><strong>MetaHuman Studio</strong><small>Paikallinen 3D-katselu</small>
+    <button id="solid" class="active">Pinta</button>
+    <button id="wire">Lankamalli</button>
+    <button id="eyes" @@EYES@@ title="Arvioidut silmät vain katseluun" aria-pressed="false">Silmät · arvio</button>
+    <button hidden id="hair">Hiukset</button><button hidden id="sway">Kevyt liike</button>
+    <select aria-label="Valo" id="lighting"><option value="front">Etuvalo</option><option value="oblique">Viistovalo</option><option value="side">Sivuvalo</option></select>
+  </header>
+  <main><div id="loading">Avataan päätä…</div><div id="render"></div><canvas id="axes" width="160" height="160"></canvas></main>
+  <footer>
+    <button data-angle="0">Edestä</button><button data-angle="-45">45°</button><button data-angle="-90">Sivulta</button><button id="reset">Palauta</button>
+    <span>Vasen kiertää · Oikea siirtää pystysuunnassa · Ctrl + vasen siirtää vapaasti · Rulla zoomaa</span>
+  </footer>
+  <script type="application/octet-stream" id="modelData">@@MODEL@@</script>
+  <script type="application/octet-stream" id="edgeData">@@EDGES@@</script>
+  <script type="application/octet-stream" id="hairData" data-prefs="@@PREFS@@">@@HAIR@@</script>
+  <script>@@SCRIPT@@</script>
+  <!-- @@LICENSE@@ -->
+</body></html>

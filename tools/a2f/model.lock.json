@@ -1,0 +1,30 @@
+{
+  "repo": "nvidia/Audio2Face-3D-v3.0",
+  "revision": "b74132732fd9a9d29b237bec193ded64c9745e91",
+  "files": {
+    "README.md": "1170454cfd2ef34f0c5923d1d12e7b5307366af7",
+    "bs_skin_Claire.npz": "bcb1fde2c7384fe9ec3cf9932b0fdeeda01fe4a1e42bba3817bba14e7f1716d3",
+    "bs_skin_James.npz": "da119b5291de9d7b711ccd34c99f5a9cec001f5d1e25083c294d3c02f642691c",
+    "bs_skin_Mark.npz": "a13234c0fa07e5c3bea3b2f4ad1d5c17fcec5482285607a2c3cd79099ed81297",
+    "bs_skin_config_Claire.json": "4384e52abff05ac422d3357ac519b2f01829be46",
+    "bs_skin_config_James.json": "e7850c222705031335a39fc59568af8ef2f4218a",
+    "bs_skin_config_Mark.json": "c7cefcbb649493b4a4e9dace7061ac5c1cae9f25",
+    "bs_tongue_Claire.npz": "812f10c34edb6ab6f36aedfe1d59a79d8190a5a8ee0a6071382f6bae9e3413b6",
+    "bs_tongue_James.npz": "831c9d646174d84f628d5516694e00b5077cd5b2bc1dd964d817fabe68497bcc",
+    "bs_tongue_Mark.npz": "3dfd5dcdeca813df9574536750cf6d2382ec3167482f0b883e1b1eebf84fc022",
+    "bs_tongue_config_Claire.json": "2e08b55a2f95a4e9b9f19f8113c797206ee31bfa",
+    "bs_tongue_config_James.json": "7936611ee0896cea55c0d3ebd907274ce822df6e",
+    "bs_tongue_config_Mark.json": "9a635c2fad593e816b779ab983df05d3eb28d759",
+    "config.json": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "model.json": "28756093914debc3ad3deca199b80ab783f90cbe",
+    "model_config_Claire.json": "9e8aedaaebd216cf04452e9f99cd0c943ebd9108",
+    "model_config_James.json": "38b1124223d21cff2fb7d664fd58ccab1c258f35",
+    "model_config_Mark.json": "8e80d400bfc857e4984f80286754954d48de3674",
+    "model_data_Claire.npz": "4f05331263fa609321335e55c20922f4d6709d33160d368c3b537f019429ea4f",
+    "model_data_James.npz": "23f653f88fceddda3ae137a7c2199a59ed36822f7f9681234eaad38ba7d753f3",
+    "model_data_Mark.npz": "8843a3a6599b263fd368ff445f4c7a9f9b4454f739271560004d1589693886cf",
+    "network.onnx": "db47c2701ca849de443c9e9f25657210f829a74fc458ee6fed603a8a501253a8",
+    "network_info.json": "95bd5de24eca0cb15a7eb58d22a4335f8f5eb956",
+    "trt_info.json": "e7f0dd50c10434e25ebc708a94e1d79bf7b00923"
+  }
+}

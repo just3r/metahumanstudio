@@ -1,0 +1,10 @@
+{
+  "name":"MetaHuman Studio",
+  "short_name":"MH Studio",
+  "lang":"fi",
+  "start_url":"/",
+  "display":"standalone",
+  "background_color":"#101215",
+  "theme_color":"#17191e",
+  "icons":[{"src":"/static/mark.svg","type":"image/svg+xml","sizes":"any"}]
+}

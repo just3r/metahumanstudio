@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MetaHuman Studio</title>
+    <link rel="manifest" href="/static/manifest.webmanifest" />
+    <meta name="theme-color" content="#17191e" />
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/basic.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img alt="" src="/static/mark.svg" />MetaHuman Studio</div>
+      <div class="separator"></div>
+      <button id="history" class="quiet" title="Työhistoria">
+        <i data-lucide="history"></i><span>Työhistoria</span><i data-lucide="chevron-down"></i>
+      </button>
+      <div class="grow"></div>
+      <button id="models" class="quiet"><b class="light"></b><span>Mallit valmiina</span></button>
+      <button id="offline" class="quiet square" title="Lataa paikallinen 3D-katselin" aria-label="Lataa paikallinen 3D-katselin"><i data-lucide="download"></i></button>
+      <button class="quiet square" id="help" title="Käyttöohje" aria-label="Käyttöohje">
+        <i data-lucide="circle-help"></i>
+      </button>
+      <div class="separator"></div>
+      <button class="primary" id="export" disabled>
+        <i data-lucide="package-open"></i><span>Vie Unrealiin</span>
+      </button>
+    </header>
+    <main>
+      <aside>
+        <div class="seg panelTabs"><button id="geoTab" class="active"><i data-lucide="box"></i>Geometria</button><button id="skinTab"><i data-lucide="palette"></i>Tekstuuri</button></div>
+        <button id="capture"><i data-lucide="scan"></i>Tarkka 3D-pää <small>1–15 kuvaa</small></button>
+        <div id="headTools" hidden>
+          <button id="motionStudio"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2L14 8L4 14Z" fill="currentColor"/></svg>Animointi</button>
+          <button id="animateHead">Ilmeet · 51</button>
+          <button id="downloadHead"><i data-lucide="download"></i>Lataa malli</button>
+        </div>
+        <button id="fitCheck" hidden><i data-lucide="scan"></i>Vertaa sovitusta <span>6 kuvaa</span></button>
+        <section id="sourcePanel">
+          <div class="row heading">
+            <h2><i data-lucide="image"></i>Lähdekuva</h2>
+            <button class="link" id="replace"><i data-lucide="upload"></i>Vaihda kuva</button>
+          </div>
+          <input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp" />
+          <div
+            id="crop"
+            tabindex="0"
+            role="group"
+            aria-label="Rajaa kuvaa vetämällä tai nuolinäppäimillä"
+          >
+            <canvas id="photo"></canvas>
+            <div class="grid"></div>
+            <div class="corners"><b></b><b></b><b></b><b></b></div>
+            <button id="drop">
+              <i data-lucide="image-plus"></i><strong>Lataa kasvokuva</strong>Pudota tai liitä kuva tähän<small
+                >PNG, JPG, WebP · enintään 16 Mt</small
+              >
+            </button>
+          </div>
+          <div class="row zoom">
+            <i data-lucide="zoom-out"></i
+            ><input
+              id="zoom"
+              type="range"
+              min="1"
+              max="8"
+              value="1"
+              step=".01"
+              aria-label="Kuvan suurennus"
+            /><i data-lucide="zoom-in"></i>
+            <button id="resetCrop" class="quiet square" title="Palauta rajaus">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+          <button id="views" class="quiet">
+            <i data-lucide="scan"></i><span>Rajaa vertailukuvat</span><i data-lucide="chevron-right"></i>
+          </button>
+        </section>
+        <section class="generation" id="geometryPanel">
+          <h2><i data-lucide="sliders-horizontal"></i>Generointi</h2>
+          <label>Versioiden määrä</label>
+          <div class="seg options">
+            <button data-count="1">1 versio</button
+            ><button class="active" data-count="4">4 versiota</button>
+          </div>
+          <button class="primary" id="generate" disabled><i data-lucide="sparkles"></i>Luo lähtöpää</button>
+          <button id="refine" hidden><i data-lucide="layers"></i>Sovita useasta kuvasta</button>
+          <div class="local"><i data-lucide="lock-keyhole"></i>Käsittely tapahtuu paikallisesti</div>
+        </section>
+        <section id="skinPanel" hidden>
+          <div class="row heading"><h2><i data-lucide="palette"></i>Ihotekstuuri</h2><button class="link" id="newSkin">Uusi versio</button></div>
+          <div class="row skinSource">
+            <img id="skinPhoto" alt="Eturajaus" hidden/>
+            <div><strong id="skinTarget"></strong><small id="skinResolution"></small>
+            <button id="skinSource" class="link">Vaihda etukuva</button> <button hidden class="link" id="revertSource">Peruuta vaihto</button></div>
+          </div>
+          <input type="file" id="skinFile" accept="image/png,image/jpeg,image/webp" hidden/>
+          <div class="skinSettings">
+            <label>Laatu<select id="quality"><option value="50">Täysi · 50</option><option value="20">Nopea · 20</option></select></label>
+            <label>Siemen<input id="noise" type="number" min="0" max="4294967295" step="1" value="42"/></label>
+          </div>
+          <button class="primary" id="createSkin"><i data-lucide="sparkles"></i>Luo ihotekstuuri</button>
+          <small id="skinHint"></small>
+          <div id="skinTask" hidden><div class="row"><strong id="skinStage"></strong><button class="link" id="taskAction"></button></div><progress id="skinProgress"></progress><small id="skinTime"></small></div>
+          <div id="hairControls" hidden>
+            <div class="row"><h2>Kampaus</h2><button id="hairDownload" class="link"><i data-lucide="download"></i>Groom ZIP</button></div>
+            <div class="row hairPair" id="extras" hidden><button id="portraits">Groom-kuvat</button><button id="expressions">Ilmetesti · 12 s</button></div>
+            <div class="row hairPair"><button id="hair" aria-pressed="true">Hiukset</button><button id="sway" aria-pressed="true">Kevyt liike</button></div>
+          </div>
+          <div id="skinResults" hidden>
+            <div class="row"><h2>Värikartat</h2><button id="seeUV" class="link"><i data-lucide="scan"></i>Näytä UV</button></div>
+            <div id="maps"></div>
+            <div class="seg options"><button id="faceMap" title="Säilytä huulten ja luomien väri">Iho</button><button id="baseMap" title="Tasaa saumat molemmin puolin">Tasattu</button><button id="rawMap">Raaka</button></div>
+            <div class="row skinAction"><button id="bind"><i data-lucide="check"></i><span>Valitse</span></button><button id="png"><i data-lucide="download"></i>Lataa PNG</button></div>
+            <button id="enhance" hidden>Tarkenna iho 8K-tasolle</button><button class="link" id="restore">Palauta alkuperäinen</button>
+          </div>
+        </section>
+        <div class="grow"></div><section class="machine">
+          <div class="row">
+            <i data-lucide="cpu"></i><strong id="gpu">RTX 3090</strong><span>24 Gt</span>
+          </div>
+          <div class="row metric"><span>VRAM-huippu</span><span id="vram">–</span></div>
+          <div class="meter"><div></div></div>
+        </section>
+      </aside>
+      <article>
+        <div id="viewport">
+          <div class="floor"></div>
+          <div id="render"></div>
+          <div id="topLeft">
+            <span class="dot"></span><strong id="version">3D-näkymä</strong><span class="seed"></span>
+          </div>
+          <div class="toolbar">
+            <div class="seg">
+              <button
+                title="Neutraali pinta"
+                aria-label="Neutraali pinta"
+                id="solid"
+                class="square active"
+              >
+                <i data-lucide="circle"></i>
+              </button>
+              <button title="Lankamalli" aria-label="Lankamalli" id="wire" class="square">
+                <i data-lucide="box"></i>
+              </button>
+            </div>
+            <button id="reset" class="square" title="Palauta kamera">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+            <button id="full" class="square" title="Suurenna näkymä">
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+          <div id="comparison" hidden>
+            <select id="left" aria-label="Vasen vertailukuva"></select
+            ><select id="right" aria-label="Oikea vertailukuva"></select>
+          </div>
+          <div id="empty" hidden>
+            <i data-lucide="box"></i><strong>Luo 3D-pää kasvokuvasta</strong>Valitse lähdekuva ja rajaa
+            kasvot keskelle.
+          </div>
+          <div id="progress" hidden>
+            <b id="stage"></b><span id="elapsed"></span><progress max="100"></progress
+            ><button id="cancel">Peruuta</button>
+          </div>
+          <div class="skinTools" hidden><button id="eyes" title="Silmät vain esikatselussa" aria-pressed="false">Silmät · arvio</button><select id="lighting" aria-label="Valo"><option value="front">Etuvalo</option><option value="oblique">Viistovalo</option><option value="side">Sivuvalo</option></select><button id="surfacePair"><i data-lucide="columns-2"></i>Ennen / jälkeen</button></div>
+          <div class="viewinfo"><span>24 049 kärkeä</span><span>24 002 pintaa</span></div>
+          <div class="seg cameras">
+            <button data-angle="0">Edestä</button><button data-angle="-45">45°</button
+            ><button data-angle="-90">Sivulta</button>
+          </div>
+          <canvas id="axes" width="160" height="160" aria-hidden="true"></canvas>
+        </div>
+        <div id="versions">
+          <div class="row heading">
+            <h2><i data-lucide="layers"></i>Versiot<span id="total">0</span></h2>
+            <div class="row actions">
+              <button id="compare" disabled><i data-lucide="columns-2"></i>Vertaa</button>
+              <button id="select" disabled>
+                <i data-lucide="check"></i><span>Valitse versio</span>
+              </button>
+            </div>
+          </div>
+          <div id="cards"></div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="state"><b class="light"></b><span id="status">Valmis</span></div>
+      <div><i data-lucide="timer"></i><span id="time">–</span></div>
+      <div id="modelname"><i data-lucide="boxes"></i>TOPOS · DiT + VAE</div>
+      <div class="grow"></div>
+      <small id="assetInfo" hidden></small>
+      <button id="steps" class="quiet">
+        <i data-lucide="clipboard-check"></i>Unreal-tilanne<i data-lucide="chevron-up"></i>
+      </button>
+    </footer>
+    <dialog>
+      <div class="row heading">
+        <h2 id="modalTitle"></h2>
+        <button class="square quiet" id="close" title="Sulje"><i data-lucide="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <input hidden type="file" id="report" accept=".json" />
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
